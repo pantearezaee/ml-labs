@@ -3,6 +3,16 @@ self.onmessage = async ({data}) => {
   try {
     importScripts(runtime+"pyodide.js");
     const py=await loadPyodide({indexURL:runtime});
+    if (data.packages) {
+      await py.loadPackage(data.packages);
+      const output = [];
+      py.setStdout({batched:line => output.push(line)});
+      py.setStderr({batched:line => output.push(line)});
+      self.postMessage({ready:true});
+      py.runPython(data.code);
+      self.postMessage({output:output.join("\n")});
+      return;
+    }
     self.postMessage({ready:true});
     py.globals.set("exercise_data",JSON.stringify(data));
     const result=py.runPython(`
