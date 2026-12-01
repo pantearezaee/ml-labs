@@ -1,8 +1,8 @@
 const byId=id=>document.getElementById(id);
 const fa=n=>n.toLocaleString("fa-IR");
-const key="unige-ml-labs-solved-v1";
+const keyForProgress="unige-ml-labs-solved-v1";
 let solved={};
-try { solved=JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+try { solved=JSON.parse(localStorage.getItem(keyForProgress)) || {}; } catch {}
 function add(parent,tag,value=""){
   const el=document.createElement(tag);
   value.split(/([A-Za-z][A-Za-z0-9_₀-₉ᵀ²‖−λγ()\[\] .,/+*=<>−-]*[A-Za-z0-9_₀-₉ᵀ²‖λγ)\]]|[A-Za-z])/g).forEach((part,i)=>{
@@ -48,6 +48,7 @@ function render(){
   const link=add(code,"a","دانلود فایل پایتون");link.href=path;link.download="";link.className="download";
   const pre=add(code,"pre","در حال بارگیری کد…");
   fetch(path).then(r=>{if(!r.ok)throw Error();return r.text();}).then(s=>pre.textContent=s).catch(()=>pre.textContent="کد داخل فایل دانلود قرار دارد.");
+  showCoding(parent,index);
   const form=add(parent,"form");form.className="box";
   const [prompt,answer,hint,solution]=question;
   add(form,"h3","خودسنجی");
@@ -64,7 +65,7 @@ function render(){
     const value=normalize(input.value);
     const correct=value!==""&&Number(value)===Number(answer);
     feedback.textContent=correct?"درسته! "+solution:"هنوز درست نیست. راهنما رو امتحان کن.";
-    if(correct){solved[index]=true;try{localStorage.setItem(key,JSON.stringify(solved));}catch{}update(index);}
+    if(correct){solved[index]=true;try{localStorage.setItem(keyForProgress,JSON.stringify(solved));}catch{}update(index);}
   };
   const links=add(parent,"div");links.className="buttons";
   const official=add(links,"a","نوت‌بوک رسمی در AulaWeb");official.href="https://2026.aulaweb.unige.it/mod/resource/view.php?id="+source;
